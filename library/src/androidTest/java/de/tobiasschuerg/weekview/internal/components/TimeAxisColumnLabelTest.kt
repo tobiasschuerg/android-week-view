@@ -57,7 +57,7 @@ class TimeAxisColumnLabelTest {
      */
     private fun SemanticsNodeInteraction.assertTextFitsItsWidth(description: String) {
         val layouts = mutableListOf<TextLayoutResult>()
-        performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        performSemanticsAction(SemanticsActions.GetTextLayoutResult) { getLayout -> assertTrue(getLayout(layouts)) }
         val layout = layouts.single()
         val neededWidth = layout.multiParagraph.intrinsics.maxIntrinsicWidth
         val availableWidth = layout.layoutInput.constraints.maxWidth

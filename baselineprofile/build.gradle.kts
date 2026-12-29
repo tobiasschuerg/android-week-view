@@ -11,7 +11,9 @@ java {
 
 android {
     namespace = "de.tobiasschuerg.weekview.baselineprofile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         // Macrobenchmark needs API 28; recording profiles needs API 33+ or a rooted device.

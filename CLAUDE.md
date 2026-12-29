@@ -9,7 +9,7 @@ Android Week View is a Kotlin Android library for displaying weekly schedules/ti
 - **Package**: `de.tobiasschuerg.weekview`
 - **Modules**: `library/` (the published library), `app/` (sample/demo app) and `baselineprofile/` (drives the sample app to record the library's baseline profile, committed at `library/src/main/generated/baselineProfiles/` and shipped in the AAR)
 - **Distribution**: JitPack from GitHub tags
-- **Min SDK**: 26, **Compile/Target SDK**: 37, **Java**: 17 toolchain
+- **Min SDK**: 26, **Compile SDK**: 37.2 (Compose needs at least 37.1), **Target SDK**: 37, **Java**: 17 toolchain
 - Kotlin uses AGP 9.0 built-in Kotlin support (no separate `kotlin-android` plugin)
 - Dependency versions are in `gradle/libs.versions.toml`
 
