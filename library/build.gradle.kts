@@ -112,6 +112,31 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.tobiasschuerg"
                 version = rootProject.extra["libVersion"] as String
+
+                pom {
+                    name = "Android Week View"
+                    description = "Android library for displaying weekly schedules and timetables with Jetpack Compose"
+                    url = "https://github.com/tobiasschuerg/android-week-view"
+                    inceptionYear = "2018"
+                    licenses {
+                        license {
+                            name = "MIT License"
+                            url = "https://opensource.org/license/mit"
+                            distribution = "repo"
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = "tobiasschuerg"
+                            name = "Tobias Schürg"
+                        }
+                    }
+                    scm {
+                        connection = "scm:git:https://github.com/tobiasschuerg/android-week-view.git"
+                        developerConnection = "scm:git:ssh://git@github.com/tobiasschuerg/android-week-view.git"
+                        url = "https://github.com/tobiasschuerg/android-week-view"
+                    }
+                }
             }
         }
     }
