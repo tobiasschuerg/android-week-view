@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import de.tobiasschuerg.weekview.EventConfig
 import de.tobiasschuerg.weekview.internal.layout.EventFieldLayout
@@ -75,10 +76,9 @@ internal fun EventFields(
             hasLowerText = lowerText != null,
         )
     val cornerLabels = fields.timeLabelMode == TimeLabelMode.CORNERS
-    // Shrink the title (font and line height together) to the band it was granted.
+    // Shrink the title to the band it was granted; its line height is relative to the font size.
     val titleScale = (fields.titleHeight / lineHeights.title).coerceIn(0f, 1f)
     val titleFontSize = (TITLE_FONT_SIZE.value * titleScale).coerceAtLeast(MIN_TITLE_FONT_SIZE.value).sp
-    val titleLineHeight = (TITLE_LINE_HEIGHT.value * titleFontSize.value / TITLE_FONT_SIZE.value).sp
     val fitsTitleLine = titleScale >= 1f
 
     val displayTitle = displayTitle(event, eventConfig)
@@ -130,7 +130,7 @@ internal fun EventFields(
                     TextStyle(
                         color = textColor,
                         fontSize = titleFontSize,
-                        lineHeight = titleLineHeight,
+                        lineHeight = TITLE_LINE_HEIGHT_RATIO.em,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
                     ),
@@ -211,8 +211,8 @@ private fun Density.eventLineHeights(): EventLineHeights =
     EventLineHeights(
         time = TIME_LINE_HEIGHT.toDp(),
         compactTime = COMPACT_TIME_LINE_HEIGHT.toDp(),
-        title = TITLE_LINE_HEIGHT.toDp(),
-        minTitle = (TITLE_LINE_HEIGHT * (MIN_TITLE_FONT_SIZE.value / TITLE_FONT_SIZE.value)).toDp(),
+        title = TITLE_FONT_SIZE.toDp() * TITLE_LINE_HEIGHT_RATIO,
+        minTitle = MIN_TITLE_FONT_SIZE.toDp() * TITLE_LINE_HEIGHT_RATIO,
         location = LOCATION_LINE_HEIGHT.toDp(),
         teacher = TEACHER_LINE_HEIGHT.toDp(),
     )
@@ -267,7 +267,10 @@ private val MIN_TIME_FONT_SIZE = 5.sp
 private val TIME_LINE_HEIGHT = 11.sp
 private val COMPACT_TIME_FONT_SIZE = 7.sp
 private val COMPACT_TIME_LINE_HEIGHT = 9.sp
-private val TITLE_LINE_HEIGHT = 14.sp
+
+/** Title line height per font size, so that the lines move closer together when auto-size shrinks the title. */
+private const val TITLE_LINE_HEIGHT_RATIO = 14f / 12f
+
 private val LOCATION_LINE_HEIGHT = 12.sp
 private val TEACHER_LINE_HEIGHT = 10.sp
 
