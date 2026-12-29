@@ -59,6 +59,8 @@ GitHub Actions workflows (`.github/workflows/`):
 - **`build.yml`** — runs on push to `master`/`develop`: same quality checks + build.
 - **`release.yml`** — triggers after successful `build.yml` on `master`. Runs `scripts/determine-version.sh` to auto-bump version based on conventional commits (`feat:` → minor, `fix:` → patch, `!`/`BREAKING CHANGE` → major). Updates `libVersion` in `gradle.properties`, creates a git tag (bare `X.Y.Z`, no `v` prefix), and publishes a GitHub Release. JitPack picks up the tag automatically.
 
+A change that raises what consuming apps need (`compileSdk`, `minSdk`, Compose or Kotlin version requirements) must be released as at least a minor version: commit it as `feat:`, not `build:` or `chore:`, and state the new requirement in the release notes.
+
 Library version is defined in `gradle.properties` (`libVersion`) and read by the root `build.gradle.kts`.
 
 ## Testing
